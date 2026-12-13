@@ -1,0 +1,43 @@
+* { box-sizing: border-box; }
+:root { --ink: #202321; --muted: #6d746f; --cream: #f5f3ee; --sage: #a9b6a5; --dark: #222b27; }
+html { scroll-behavior: smooth; scroll-padding-top: 85px; }
+body { margin: 0; color: var(--ink); font-family: "DM Sans", sans-serif; line-height: 1.7; }
+.site-nav { background: rgba(250,249,246,.96); backdrop-filter: blur(12px); box-shadow: 0 2px 20px rgba(0,0,0,.05); }
+.navbar-brand { font-weight: 700; letter-spacing: .12em; font-size: .9rem; }
+.navbar-brand span { color: #899b88; }
+.nav-link { font-size: .88rem; color: #424944; }
+.hero { min-height: 690px; position: relative; display: flex; align-items: center; color: white; background: #343d38 url("https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=2200&q=90") center/cover; }
+.hero-overlay { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(20,29,25,.82), rgba(20,29,25,.18)); }
+.hero-content { position: relative; padding-top: 80px; }
+.eyebrow { letter-spacing: .19em; font-size: .7rem; font-weight: 700; color: #879b8b; margin-bottom: 1.1rem; }
+.hero .eyebrow { color: #d5dfd5; }
+.hero h1 { font: 600 clamp(3.5rem, 8vw, 6.7rem)/1.02 "Playfair Display", serif; letter-spacing: -.04em; }
+h1 em, h2 em { font-weight: 500; }
+.hero-copy { max-width: 540px; color: #edf0ec; font-size: 1.08rem; margin-top: 1.5rem; }
+.section-pad { padding: 105px 0; }
+.section-title { font: 600 clamp(2.4rem, 5vw, 3.7rem)/1.12 "Playfair Display", serif; letter-spacing: -.035em; margin-bottom: 1.5rem; }
+.photo-frame { padding: 13px; background: var(--cream); }
+.photo-frame img { width: 100%; height: 520px; object-fit: cover; display: block; }
+.lead-copy { font-size: 1.2rem; color: #46514a; }
+.text-link { display: inline-block; color: #536d5b; font-weight: 700; text-decoration: none; border-bottom: 1px solid #9eae9e; padding-bottom: 4px; margin-top: .8rem; }
+.text-link span { margin-left: 8px; }
+.experience-section, .skills-section { background: var(--cream); }
+.resume-card { background: white; padding: 2.2rem; border: 1px solid #e8e8e1; }
+.card-kicker { font-size: .67rem; letter-spacing: .13em; font-weight: 700; color: #829481; }
+.resume-card h3, .timeline h3 { font: 600 1.7rem "Playfair Display", serif; margin: .8rem 0 .3rem; }
+.role { color: #6c756e; font-size: .9rem; }
+.resume-card ul { padding-left: 1.2rem; margin-top: 1.4rem; }
+.resume-card li { margin: .55rem 0; }
+.timeline { border-left: 1px solid #c9d0c7; margin: 2rem 0 0 8px; }
+.timeline-item { display: grid; grid-template-columns: 190px 1fr; gap: 30px; padding: 0 0 35px 28px; position: relative; }
+.timeline-item:before { content: ""; position: absolute; width: 11px; height: 11px; border-radius: 50%; background: #849886; left: -6px; top: 7px; }
+.timeline-date { font-size: .72rem; letter-spacing: .1em; font-weight: 700; color: #849184; padding-top: 9px; }
+.timeline p { margin-bottom: .25rem; }
+.small-muted { color: var(--muted); font-size: .88rem; }
+.skill-list { display: flex; flex-wrap: wrap; gap: 12px; }
+.skill-list span { border: 1px solid #cbd2c8; border-radius: 99px; padding: 10px 18px; font-size: .9rem; background: rgba(255,255,255,.6); }
+.contact-band { background: var(--dark); color: white; padding: 65px 0; }
+.contact-band h2 { font: 600 2.5rem "Playfair Display", serif; }
+.contact-band .eyebrow { margin-bottom: .5rem; }
+.site-footer { background: #18201c; color: #bfc8c0; padding: 22px 0; font-size: .8rem; }
+@media (max-width: 767px) { .hero { min-height: 620px; } .section-pad { padding: 70px 0; } .photo-frame img { height: 370px; } .timeline-item { grid-template-columns: 1fr; gap: 5px; } .contact-band h2 { margin-bottom: 1.5rem; } }
