@@ -15,7 +15,7 @@
     <!-- Navigation -->
     <div class="navigation">
         <a href="index.html">← Back to My Professional Portfolio</a>
-        <a href="#movie-game">Play the Movie Game</a>
+        <a href="movie-game.html">Play the Movie Game</a>
     </div>
 
     <!-- Main Introduction -->
@@ -189,58 +189,15 @@
         </div>
     </div>
 
-    <!-- Movie Guessing Game -->
-    <div class="section game-section" id="movie-game">
+    <!-- MOVIE GAME LINK -->
+<section class="section">
+    <div class="game-card">
         <p class="eyebrow">A LITTLE FILM CHALLENGE</p>
-        <h2>How Well Do You Know Movies?</h2>
-
-        <p>
-            Think you're a movie expert? Read the clues and see if
-            you can guess the movie. You get one point for every
-            correct answer!
-        </p>
-
-        <div class="game-card">
-            <p id="question-number">Movie 1 of 5</p>
-
-            <h3 id="movie-clue">
-                This movie follows a young woman who gets a job
-                working for a very demanding fashion magazine editor.
-            </h3>
-
-            <p id="hint-text">Need a hint? Click below!</p>
-
-            <button type="button" id="hint-button" onclick="showHint()">
-                Show Hint
-            </button>
-
-            <div class="answer-area">
-                <input type="text" id="movie-answer"
-                       placeholder="Type your movie guess"
-                       aria-label="Your movie guess">
-
-                <button type="button" onclick="checkAnswer()">
-                    Submit Guess
-                </button>
-            </div>
-
-            <p id="game-feedback" aria-live="polite"></p>
-
-            <p class="score">
-                Score: <span id="score">0</span> / 5
-            </p>
-
-            <button type="button" id="next-button"
-                    onclick="nextMovie()" hidden>
-                Next Movie →
-            </button>
-
-            <button type="button" id="restart-button"
-                    onclick="restartGame()" hidden>
-                Play Again
-            </button>
-        </div>
+        <h2>Think You Know Your Movies?</h2>
+        <p>Put your movie knowledge to the test with my interactive guessing game!</p>
+        <a href="movie-game.html" class="main-button">Play the Movie Game</a>
     </div>
+</section>
 
     <!-- Closing -->
     <div class="closing-section">
@@ -257,122 +214,6 @@
         <p>Behind the Camera | A personal exploration of film and storytelling</p>
         <a href="index.html">Return to My Professional Website</a>
     </footer>
-
-
-    <!-- Movie Game JavaScript -->
-    <script>
-        const movies = [
-            {
-                answer: "the devil wears prada",
-                display: "The Devil Wears Prada",
-                clue: "This movie follows a young woman who gets a job working for a very demanding fashion magazine editor.",
-                hint: "The editor is named Miranda Priestly."
-            },
-            {
-                answer: "barbie",
-                display: "Barbie",
-                clue: "A famous doll leaves her perfect, colorful world and discovers that the real world is much more complicated.",
-                hint: "Greta Gerwig directed this 2023 film."
-            },
-            {
-                answer: "titanic",
-                display: "Titanic",
-                clue: "Two young people from very different backgrounds fall in love aboard a famous ship.",
-                hint: "The film stars Leonardo DiCaprio and Kate Winslet."
-            },
-            {
-                answer: "jurassic park",
-                display: "Jurassic Park",
-                clue: "A billionaire creates a theme park filled with creatures that have been brought back from extinction.",
-                hint: "The creatures are dinosaurs."
-            },
-            {
-                answer: "inside out",
-                display: "Inside Out",
-                clue: "A young girl's emotions are characters who work together inside her mind.",
-                hint: "The main emotions include Joy, Sadness, Anger, Fear, and Disgust."
-            }
-        ];
-
-        let currentMovie = 0;
-        let score = 0;
-        let answered = false;
-
-        function loadMovie() {
-            const movie = movies[currentMovie];
-
-            document.getElementById("question-number").textContent =
-                "Movie " + (currentMovie + 1) + " of " + movies.length;
-
-            document.getElementById("movie-clue").textContent = movie.clue;
-            document.getElementById("hint-text").textContent = "Need a hint? Click below!";
-            document.getElementById("movie-answer").value = "";
-            document.getElementById("game-feedback").textContent = "";
-            document.getElementById("hint-button").hidden = false;
-            document.getElementById("next-button").hidden = true;
-            document.getElementById("restart-button").hidden = true;
-            document.getElementById("movie-answer").disabled = false;
-            answered = false;
-        }
-
-        function showHint() {
-            document.getElementById("hint-text").textContent =
-                movies[currentMovie].hint;
-        }
-
-        function checkAnswer() {
-            if (answered) return;
-
-            const guess = document.getElementById("movie-answer")
-                .value.trim().toLowerCase();
-
-            const feedback = document.getElementById("game-feedback");
-
-            if (guess === "") {
-                feedback.textContent = "Type your guess first!";
-                return;
-            }
-
-            answered = true;
-            document.getElementById("movie-answer").disabled = true;
-            document.getElementById("hint-button").hidden = true;
-
-            if (guess === movies[currentMovie].answer) {
-                score++;
-                feedback.textContent = "Correct! It's " +
-                    movies[currentMovie].display + "!";
-            } else {
-                feedback.textContent = "Not quite! The answer was " +
-                    movies[currentMovie].display + ".";
-            }
-
-            document.getElementById("score").textContent = score;
-
-            if (currentMovie === movies.length - 1) {
-                document.getElementById("restart-button").hidden = false;
-                feedback.textContent += " You finished with " +
-                    score + " out of " + movies.length + " points!";
-            } else {
-                document.getElementById("next-button").hidden = false;
-            }
-        }
-
-        function nextMovie() {
-            if (currentMovie < movies.length - 1) {
-                currentMovie++;
-                loadMovie();
-            }
-        }
-
-        function restartGame() {
-            currentMovie = 0;
-            score = 0;
-            document.getElementById("score").textContent = score;
-            loadMovie();
-        }
-
-        loadMovie();
-    </script>
 
 </body>
 </html>
