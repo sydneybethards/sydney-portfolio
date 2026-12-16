@@ -1,0 +1,252 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guess the Movie | Behind the Camera</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f3f0eb;
+            color: #292929;
+            font-family: Georgia, serif;
+            text-align: center;
+        }
+
+        header {
+            background: #252525;
+            color: white;
+            padding: 22px;
+        }
+
+        header a {
+            color: #e3b49c;
+            text-decoration: none;
+        }
+
+        main {
+            max-width: 750px;
+            margin: 65px auto;
+            padding: 20px;
+        }
+
+        .eyebrow {
+            color: #a66b53;
+            font: bold 12px Arial, sans-serif;
+            letter-spacing: 3px;
+        }
+
+        h1 {
+            font: bold clamp(2.5rem, 6vw, 4rem) Arial, sans-serif;
+            margin-bottom: 12px;
+        }
+
+        .game-card {
+            background: white;
+            padding: 40px 25px;
+            border-radius: 8px;
+            box-shadow: 0 8px 30px #00000012;
+            margin-top: 35px;
+        }
+
+        .clue {
+            font-size: 1.2rem;
+            line-height: 1.7;
+            margin: 25px auto;
+        }
+
+        input {
+            padding: 14px;
+            width: min(100%, 350px);
+            border: 1px solid #aaa;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        button {
+            padding: 13px 22px;
+            margin: 8px;
+            background: #a66b53;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        button:hover {
+            background: #754936;
+        }
+
+        #feedback {
+            min-height: 35px;
+            font-weight: bold;
+        }
+
+        .score {
+            color: #a66b53;
+            font: bold 1rem Arial, sans-serif;
+        }
+
+        footer {
+            padding: 25px;
+            background: #252525;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a href="scratch.html">← Back to Behind the Camera</a>
+</header>
+
+<main>
+    <p class="eyebrow">A LITTLE FILM CHALLENGE</p>
+    <h1>Guess the Movie</h1>
+    <p>How well do you know your movies? Read the clues and see if you can figure out the film.</p>
+
+    <div class="game-card">
+        <p class="score">Question <span id="number">1</span> of 5</p>
+
+        <h2 id="movie-title">What movie am I?</h2>
+
+        <p class="clue" id="clue"></p>
+
+        <button onclick="showHint()">Need a Hint?</button>
+
+        <p id="hint"></p>
+
+        <div>
+            <input id="answer" type="text"
+                placeholder="Enter your movie guess"
+                aria-label="Your movie guess">
+        </div>
+
+        <div>
+            <button onclick="checkAnswer()">Submit Guess</button>
+            <button onclick="nextQuestion()">Next Movie</button>
+        </div>
+
+        <p id="feedback" aria-live="polite"></p>
+        <p class="score">Your Score: <span id="score">0</span> / 5</p>
+    </div>
+</main>
+
+<footer>
+    Behind the Camera | Film, Creativity & Storytelling
+</footer>
+
+<script>
+    const movies = [
+        {
+            answer: "Titanic",
+            clue: "A young artist boards a famous ship and falls in love with a wealthy passenger. Their story becomes one of the most famous romances in film history.",
+            hint: "The ship's name is also the movie's title."
+        },
+        {
+            answer: "The Lion King",
+            clue: "A young prince must find his courage and take his place as king after a family tragedy.",
+            hint: "The main character is a lion named Simba."
+        },
+        {
+            answer: "Barbie",
+            clue: "A famous doll leaves her perfect world and discovers that real life is much more complicated than she expected.",
+            hint: "The movie features a pink dreamhouse."
+        },
+        {
+            answer: "Jurassic Park",
+            clue: "Scientists create a theme park filled with prehistoric creatures, but things quickly go wrong.",
+            hint: "The park is full of dinosaurs."
+        },
+        {
+            answer: "The Devil Wears Prada",
+            clue: "A young journalist takes a job working for a demanding fashion magazine editor in New York City.",
+            hint: "The editor is named Miranda Priestly."
+        }
+    ];
+
+    let current = 0;
+    let score = 0;
+    let answered = false;
+
+    function displayQuestion() {
+        document.getElementById("number").textContent = current + 1;
+        document.getElementById("clue").textContent = movies[current].clue;
+        document.getElementById("answer").value = "";
+        document.getElementById("hint").textContent = "";
+        document.getElementById("feedback").textContent = "";
+        document.getElementById("movie-title").textContent = "What movie am I?";
+        answered = false;
+    }
+
+    function showHint() {
+        document.getElementById("hint").textContent =
+            "Hint: " + movies[current].hint;
+    }
+
+    function checkAnswer() {
+        if (answered) return;
+
+        const guess = document.getElementById("answer").value.trim().toLowerCase();
+        const correct = movies[current].answer.toLowerCase();
+
+        if (!guess) {
+            document.getElementById("feedback").textContent =
+                "Enter a guess first!";
+            return;
+        }
+
+        answered = true;
+
+        if (guess === correct) {
+            score++;
+            document.getElementById("feedback").textContent =
+                "Correct! Great job!";
+        } else {
+            document.getElementById("feedback").textContent =
+                "Not quite! The answer was " + movies[current].answer + ".";
+        }
+
+        document.getElementById("score").textContent = score;
+        document.getElementById("movie-title").textContent =
+            movies[current].answer;
+    }
+
+    function nextQuestion() {
+        if (current < movies.length - 1) {
+            current++;
+            displayQuestion();
+        } else {
+            document.getElementById("movie-title").textContent =
+                "You finished the game!";
+            document.getElementById("clue").textContent =
+                "You scored " + score + " out of 5. Thanks for playing!";
+            document.getElementById("hint").textContent = "";
+            document.getElementById("feedback").textContent =
+                "Want to try again?";
+
+            document.getElementById("answer").style.display = "none";
+            document.querySelectorAll(".game-card button").forEach(button => {
+                button.style.display = "none";
+            });
+
+            const restart = document.createElement("button");
+            restart.textContent = "Play Again";
+            restart.onclick = () => location.reload();
+            document.querySelector(".game-card").appendChild(restart);
+        }
+    }
+
+    displayQuestion();
+</script>
+
+</body>
+</html>
